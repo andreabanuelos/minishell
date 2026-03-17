@@ -11,7 +11,7 @@
 /* ************************************************************************** */
 
 #include "../../include/utils.h"
-#include <stddef.h>
+#include "../../include/signal_minishel.h"
 #include "./expansions.h"
 
 char	*expand_var(char *token, size_t i)

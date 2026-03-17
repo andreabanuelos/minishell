@@ -26,4 +26,6 @@ char	*read_input(char *delimiter);
 // quotes_utils.c
 char	**remove_quotes(char **tokens);
 
+void	handler_ctrl_c_hdoc(int sig);
+void	handler_ctrl_c(int sig);
 #endif

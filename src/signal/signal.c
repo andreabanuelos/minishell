@@ -13,17 +13,19 @@
 #include <readline/readline.h>
 #include <unistd.h>
 #include "../../include/signal_minishel.h"
+#include "../expansions/expansions.h"
 
 volatile sig_atomic_t	g_signal = 0;
 
 void	handler_ctrl_c(int sig)
 {
-	g_signal = sig;
 	if (write(1, "\n", 1) == -1)
 		return ;
 	rl_replace_line("", 0);
 	rl_on_new_line();
-	rl_redisplay();
+	if (g_signal != 10)
+		rl_redisplay();
+	g_signal = sig;
 }
 
 void	signal_main(void)

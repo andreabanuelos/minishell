@@ -91,7 +91,7 @@ int	main(int argc, char **argv, char **env)
 	while (in_loop())
 	{
 		env_save = ft_getallenv();
-		str = readline("\033[1;32m🐚 minishell$ Andrea & Itxine  \033[0m");
+		str = readline("\001\033[0;33m\002🐚 minishell$ \001\033[0m\002");
 		if (!handle_stdin_signal(str, env_save))
 			break ;
 		if (ft_strlen(str))

@@ -21,6 +21,24 @@
 
 #define TMP_FILE "/tmp/tmp"
 
+int	special_case(char *c, char **line)
+{
+	g_signal = 10;
+	if (read(0, c, 1) <= 0)
+	{
+		if (g_signal != 2)
+		{
+			printf("warning: here-document at line 1 ");
+			printf("delimited by end-of-file\n");
+		}
+		*line = NULL;
+		return (1);
+	}
+	if (*c == '\n')
+		return (1);
+	return (0);
+}
+
 static char	*hdoc_read_line(void)
 {
 	char	c;
@@ -34,9 +52,7 @@ static char	*hdoc_read_line(void)
 	buf[1] = '\0';
 	while (1)
 	{
-		if (read(0, &c, 1) <= 0)
-			break ;
-		if (c == '\n')
+		if (special_case(&c, &line))
 			break ;
 		buf[0] = c;
 		tmp = line;
@@ -45,6 +61,7 @@ static char	*hdoc_read_line(void)
 		if (!line)
 			return (NULL);
 	}
+	g_signal = 0;
 	return (line);
 }
 
@@ -58,11 +75,12 @@ char	*read_input(char *delimiter)
 	buff = NULL;
 	while (!g_signal)
 	{
-		if (write(2, "> ", 2) == -1)
-			break ;
+		write(2, "> ", 2);
 		str = hdoc_read_line();
-		if (!str || equal(str, delimiter)) // AQUI
+		if (!str || equal(str, delimiter) || g_signal)
 		{
+			if (g_signal)
+				buff = NULL;
 			free(str);
 			break ;
 		}
