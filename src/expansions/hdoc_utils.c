@@ -35,7 +35,10 @@ int	special_case(char *c, char **line)
 		return (1);
 	}
 	if (*c == '\n')
+	{
+		g_signal = 0;
 		return (1);
+	}
 	return (0);
 }
 
@@ -61,7 +64,6 @@ static char	*hdoc_read_line(void)
 		if (!line)
 			return (NULL);
 	}
-	g_signal = 0;
 	return (line);
 }
 
@@ -79,7 +81,7 @@ char	*read_input(char *delimiter)
 		str = hdoc_read_line();
 		if (!str || equal(str, delimiter) || g_signal)
 		{
-			if (g_signal)
+			if (g_signal == 2)
 				buff = NULL;
 			free(str);
 			break ;
