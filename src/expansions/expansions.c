@@ -80,6 +80,7 @@ char	*expand_heredoc(char *delimiter, int *j)
 	file_no = ft_itoa((*j)++);
 	ft_strlcat(name, file_no, 80);
 	free(file_no);
+	free(buff);
 	return (ft_strdup(name));
 }
 

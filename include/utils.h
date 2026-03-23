@@ -89,6 +89,7 @@ char	*ft_itoa(int n);
 
 // ft_atoi
 int		ft_atoi(const char *string);
+void	free_buff_tmp(char *buff, char *tmp);
 
 // valid_env
 void	valid_env(void);

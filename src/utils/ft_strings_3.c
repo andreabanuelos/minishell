@@ -25,7 +25,10 @@ char	*ft_strdup(const char *s)
 	i++;
 	p = malloc(i * sizeof(char));
 	if (!p)
+	{
+		free(p);
 		return (NULL);
+	}
 	i = 0;
 	while (s[i])
 	{

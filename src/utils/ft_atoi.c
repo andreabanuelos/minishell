@@ -47,3 +47,9 @@ int	ft_atoi(const char *string)
 	}
 	return (num * sign);
 }
+
+void	free_buff_tmp(char *buff, char *tmp)
+{
+	free(buff);
+	free(tmp);
+}

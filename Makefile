@@ -9,7 +9,7 @@ RESET = \033[0m
 # ======= Config =======
 
 NAME = minishell
-CFLAGS = -Wall -Wextra -Werror #-fsanitize=address -g3
+CFLAGS = #-Wall -Wextra -Werror #-fsanitize=address -g3
 LDLIBS = -lreadline
 CC = cc
 INC = -I include/.

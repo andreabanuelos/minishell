@@ -31,6 +31,7 @@ int	special_case(char *c, char **line)
 			printf("warning: here-document at line 1 ");
 			printf("delimited by end-of-file\n");
 		}
+		free(*line);
 		*line = NULL;
 		return (1);
 	}
@@ -89,9 +90,9 @@ char	*read_input(char *delimiter)
 		tmp = ft_strjoin(str, "\n");
 		free(str);
 		str = ft_strjoin(buff, tmp);
-		free(buff);
-		free(tmp);
+		free_buff_tmp(buff, tmp);
 		buff = str;
+		free(str);
 	}
 	return (buff);
 }
